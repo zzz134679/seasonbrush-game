@@ -40,15 +40,20 @@ into a frozen world inside ten seconds.
   with the four brush verbs, live repainted-tile tallies per season, the
   painter's route quest list, region notes and painting milestones, so
   free-roam repainting always has a memory
+- **A living day & night cycle** (`N` or the clock chip): dawn gold,
+  clear noon, amber dusk and a star-and-firefly night roll over the
+  island every two minutes, tinting the light while you paint; jump to
+  the next phase whenever you want a sunset on demand
 - Keyboard, mouse and touch (virtual joystick + drag to paint + season
   buttons); **zero network requests**, plays offline from static files
 
 ## Controls
 
 `WASD` / arrows move · drag mouse or finger to paint · `1`–`4` or `Q`/`E`
-choose season · `Shift` sprint · `M` mute · `G` season almanac. Touch:
-left joystick to move, drag elsewhere to paint, tap a season button to
-switch brush, tap Guide for the almanac.
+choose season · `Shift` sprint · `M` mute · `G` season almanac · `N`
+next phase of day. Touch: left joystick to move, drag elsewhere to
+paint, tap a season button to switch brush, tap Guide for the almanac,
+tap the clock chip to advance the day.
 
 ## Play
 

@@ -32,6 +32,35 @@ function listFiles(dir: string, prefix = ''): string[] {
   return found.sort();
 }
 
+// Pre-flight validation for the hand-in: fail loudly (exit 1) instead of
+// shipping a dossier the judges cannot open. Checks the entry page, the
+// season-brush modules and the screenshot caps before anything is copied.
+function validateHandIn(): string[] {
+  const problems: string[] = [];
+  const required = [
+    'game/index.html',
+    'game/src/game.js',
+    'game/src/audio.js',
+    'game/src/almanac.js',
+    'game/src/daynight.js',
+    'game/src/style.css',
+  ];
+  for (const rel of required) {
+    if (!existsSync(join(here, rel))) problems.push(`missing ${rel}`);
+  }
+  const shotsDir = join(here, 'screenshots');
+  const shots = existsSync(shotsDir) ? listFiles(shotsDir) : [];
+  if (shots.length < 3) problems.push(`only ${shots.length} screenshots, need at least 3`);
+  for (const shot of shots) {
+    const bytes = statSync(join(shotsDir, shot)).size;
+    if (bytes > 262144) problems.push(`screenshot ${shot} is ${bytes} bytes, over the 262144 cap`);
+    if (bytes === 0) problems.push(`screenshot ${shot} is empty`);
+  }
+  const gameFiles = listFiles(join(here, 'game'));
+  if (gameFiles.length > 993) problems.push(`game/ has ${gameFiles.length} files, over the 993 cap`);
+  return problems;
+}
+
 async function handIn(): Promise<void> {
   mkdirSync(out, { recursive: true });
   cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
@@ -70,7 +99,17 @@ async function handIn(): Promise<void> {
     };
     writeFileSync(join(out, 'dossier.json'), JSON.stringify(dossier, null, 2));
   }
-  console.log('SEASONBRUSH handed in: game/, screenshots/ and dossier.json written.');
+  const gameCount = listFiles(join(out, 'game')).length;
+  const shotCount = listFiles(join(out, 'screenshots')).length;
+  const dossierBytes = statSync(join(out, 'dossier.json')).size;
+  console.log(`SEASONBRUSH handed in: ${gameCount} game files, ${shotCount} screenshots, dossier.json ${dossierBytes} bytes.`);
 }
 
-await handIn();
+const problems = validateHandIn();
+if (problems.length > 0) {
+  for (const problem of problems) console.error(`hand-in refused: ${problem}`);
+  process.exitCode = 1;
+} else {
+
+  await handIn();
+}
