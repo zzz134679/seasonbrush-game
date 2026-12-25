@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>SEASONBRUSH 四季笔 — Paint Spring Into a Frozen World</title>
+<meta name="description" content="An open-world island you repaint with the seasons: melt ice gates with spring, freeze lakes with winter, ride autumn leaf whirlwinds and dry swamps with summer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M22 3l7 7-13 13-6 1 1-6z' fill='%23ff7eb6'/%3E%3Cpath d='M9 23c-3 1-5 4-5 6 2 0 5-2 6-5z' fill='%2338b6a5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="SEASONBRUSH open world game canvas"></canvas>
+  <nav id="seasons" aria-label="Season brush">
+    <button type="button" data-season="spring" class="on"><span>🌸</span>Spring<kbd>1</kbd></button>
+    <button type="button" data-season="summer"><span>☀️</span>Summer<kbd>2</kbd></button>
+    <button type="button" data-season="autumn"><span>🍂</span>Autumn<kbd>3</kbd></button>
+    <button type="button" data-season="winter"><span>❄️</span>Winter<kbd>4</kbd></button>
+  </nav>
+  <div id="joy" aria-hidden="true"><div id="joy-knob"></div></div>
+</main>
+<script type="module" src="src/game.js"></script>
+<script type="module" src="src/almanac.js"></script>
+<script type="module" src="src/daynight.js"></script>
+</body>
+</html>
